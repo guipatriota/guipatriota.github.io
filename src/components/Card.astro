@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.jpg';
+import { contacts, profile } from '../data/profile';
+import { dictionary, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = dictionary(locale);
+const { street, city, region, postalCode, country } = profile.workAddress;
+---
+
+<article class="card">
+  <div class="avatar-ring">
+    <Image
+      src={avatar}
+      alt={t.photoAlt}
+      width={160}
+      height={160}
+      densities={[1, 2, 3]}
+      loading="eager"
+      fetchpriority="high"
+      class="avatar"
+    />
+  </div>
+
+  <h1>{profile.name.display}</h1>
+  <p class="role">{t.role}</p>
+  <p class="detail">{t.affiliation}</p>
+  <p class="detail">{street}, {city} ({region}) {postalCode}, {country}</p>
+  <p class="tagline">{t.tagline}</p>
+
+  <a class="save" href={profile.vcardPath}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
+    {t.saveContact}
+  </a>
+
+  <nav aria-label={t.contactHeading}>
+    <ul class="contacts">
+      {
+        contacts.map((contact) => (
+          <li>
+            <a href={contact.href} rel="me" data-contact={contact.id}>
+              <span class="label">{t.labels[contact.id]}</span>
+              <span class="value">
+                {contact.value.split('@').map((part, i) => (i === 0 ? part : <><wbr />@{part}</>))}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</article>
+
+<style>
+  .card {
+    padding: 2rem 1.5rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+
+  .avatar-ring {
+    width: 10.5rem;
+    height: 10.5rem;
+    margin: 0 auto 1.25rem;
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 2.5rem var(--glow);
+  }
+
+  .avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 4px solid var(--surface);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  h1 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.6rem, 6vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .role {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .detail {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-wrap: balance;
+  }
+
+  .tagline {
+    margin: 1.1rem 0 1.4rem;
+    text-wrap: pretty;
+  }
+
+  .save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.9rem;
+    background: var(--accent);
+    box-shadow: 0 0.6rem 1.6rem var(--glow);
+    color: var(--on-accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .save:hover {
+    filter: brightness(1.08);
+  }
+
+  .contacts {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .contacts a {
+    display: grid;
+    gap: 0.1rem;
+    min-height: 3.25rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    text-decoration: none;
+  }
+
+  .contacts a:hover {
+    border-color: var(--accent);
+  }
+
+  .label {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .value {
+    overflow-wrap: break-word;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import { dictionary, localePath, locales, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const names: Record<Locale, string> = { en: 'English', fr: 'Français', pt: 'Português' };
+---
+
+<nav aria-label={dictionary(locale).languageNav}>
+  <ul>
+    {
+      locales.map((l) => (
+        <li>
+          <a href={localePath(l)} lang={l} hreflang={l} aria-current={l === locale ? 'page' : undefined}>
+            {names[l]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--fg);
+  }
+
+  a[aria-current='page'] {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    font-weight: 600;
+  }
+</style>
