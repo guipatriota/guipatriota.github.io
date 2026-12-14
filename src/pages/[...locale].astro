@@ -1,0 +1,56 @@
+---
+import Card from '../components/Card.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { profile } from '../data/profile';
+import Base from '../layouts/Base.astro';
+import { defaultLocale, locales, type Locale } from '../lib/i18n';
+
+// Uma página por idioma: o padrão na raiz, os outros em /fr/ e /pt/.
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { locale: locale === defaultLocale ? undefined : locale },
+    props: { locale },
+  }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<Base locale={locale}>
+  <main>
+    <Card locale={locale} />
+  </main>
+  <footer>
+    <LanguageSwitcher locale={locale} />
+    <p>© {new Date().getFullYear()} {profile.name.display}</p>
+  </footer>
+</Base>
+
+<style>
+  main,
+  footer {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  main {
+    padding-top: clamp(1.5rem, 6vw, 3.5rem);
+  }
+
+  footer {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  footer p {
+    margin: 0.5rem 0 0;
+  }
+</style>

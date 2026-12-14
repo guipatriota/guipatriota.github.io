@@ -1,0 +1,26 @@
+---
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import Base from '../layouts/Base.astro';
+import { defaultLocale } from '../lib/i18n';
+---
+
+<Base locale={defaultLocale}>
+  <main>
+    <h1>Page not found</h1>
+    <p>Page introuvable · Página não encontrada</p>
+    <LanguageSwitcher locale={defaultLocale} />
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 20vh 1.25rem 2rem;
+    text-align: center;
+  }
+
+  p {
+    color: var(--muted);
+  }
+</style>
