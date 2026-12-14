@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "title": "Guilherme D. Patriota · Étudiant au doctorat en IA explicable",
+    "description": "Carte de contact de Guilherme D. Patriota, étudiant au doctorat en informatique à l'Université de Sherbrooke. Il travaille sur l'IA explicable pour les tableaux de bord cliniques."
+  },
+  "role": "Étudiant au doctorat en informatique",
+  "affiliation": "Laboratoire Domus, Université de Sherbrooke",
+  "tagline": "Je travaille sur l'IA explicable : rendre les tableaux de bord cliniques plus faciles à comprendre à l'aide de grands modèles de langage. J'enseigne aussi le Big Data, le NoSQL et le NLP à l'UNINTER, au Brésil.",
+  "saveContact": "Enregistrer le contact",
+  "contactHeading": "Contact",
+  "photoAlt": "Portrait de Guilherme D. Patriota",
+  "languageNav": "Langue",
+  "labels": {
+    "email": "Courriel",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "scholar": "Google Scholar",
+    "orcid": "ORCID"
+  }
+}

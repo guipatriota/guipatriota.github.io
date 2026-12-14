@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "title": "Guilherme D. Patriota · Doutorando em IA explicável",
+    "description": "Cartão de contato de Guilherme D. Patriota, doutorando em Ciência da Computação na Université de Sherbrooke, com pesquisa em IA explicável para painéis clínicos."
+  },
+  "role": "Doutorando em Ciência da Computação",
+  "affiliation": "Laboratório Domus, Université de Sherbrooke",
+  "tagline": "Pesquiso IA explicável: tornar painéis clínicos mais fáceis de entender com grandes modelos de linguagem. Também leciono Big Data, NoSQL e NLP na UNINTER, no Brasil.",
+  "saveContact": "Salvar contato",
+  "contactHeading": "Contato",
+  "photoAlt": "Retrato de Guilherme D. Patriota",
+  "languageNav": "Idioma",
+  "labels": {
+    "email": "E-mail",
+    "phone": "Telefone",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "scholar": "Google Scholar",
+    "orcid": "ORCID"
+  }
+}

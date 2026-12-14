@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "title": "Guilherme D. Patriota · PhD student in Explainable AI",
+    "description": "Contact card of Guilherme D. Patriota, PhD student in Computer Science at Université de Sherbrooke, working on explainable AI for clinical dashboards."
+  },
+  "role": "PhD student in Computer Science",
+  "affiliation": "Domus Laboratory, Université de Sherbrooke",
+  "tagline": "I work on explainable AI: making clinical dashboards easier to understand with large language models. I also teach Big Data, NoSQL and NLP at UNINTER, Brazil.",
+  "saveContact": "Save contact",
+  "contactHeading": "Contact",
+  "photoAlt": "Portrait of Guilherme D. Patriota",
+  "languageNav": "Language",
+  "labels": {
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "scholar": "Google Scholar",
+    "orcid": "ORCID"
+  }
+}
